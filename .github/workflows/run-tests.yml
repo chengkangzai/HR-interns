@@ -62,16 +62,5 @@ jobs:
       - name: Install Composer dependencies
         run: composer install --no-interaction --no-progress --prefer-dist
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-
-      - name: Install and build frontend
-        run: |
-          npm ci
-          npm run build
-
       - name: Run Pest
         run: vendor/bin/pest --colors=never
