@@ -41,6 +41,9 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
 
+      - name: Install pdftotext
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
+
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
